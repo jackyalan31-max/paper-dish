@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Paper Dish · 论文培养皿</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+<header><h1>Paper Dish<span id="title"></span></h1><button id="lang"></button><button id="report"></button><button class="mint" id="random"></button></header>
+<div id="pick">
+<button id="folder" class="mint"></button><button id="temp"></button><button id="files"></button><button id="sync" hidden></button><button id="mode" hidden></button>
+<input hidden type="file" webkitdirectory multiple id="dir"><input hidden type="file" accept=".pdf,application/pdf" multiple id="pdf">
+</div>
+<details id="opts"><summary id="summary"></summary><div id="dirs"></div><div id="notice"></div></details>
+<div id="status" role="status"></div>
+<div class="scene sprite"><b></b></div>
+<div class="row" id="filters" hidden><select id="scope"></select><input type="search" id="q"><select id="filter"></select></div>
+<section></section>
+<div id="nav" hidden><button id="prev">←</button><span id="num"></span><button id="more">→</button></div>
+<aside><div class="cat sprite"></div><div id="say" aria-live="polite"></div></aside>
+<div class="row" id="clock"><strong id="day"></strong><button data-n="1"></button><button data-n="7"></button><button data-n="90"></button><button id="reset"></button></div>
+<footer><span id="count"></span><span id="foot"></span></footer>
+</main>
+<dialog><div id="detail"></div><button id="closeBtn"></button></dialog>
+<script>/*APP*/</script>
+</body></html>
