@@ -1,51 +1,26 @@
-# Paper Petri Dish
+# Paper Dish · 论文培养皿
 
-A petri dish on your computer. PDFs in a folder grow dust, spots, and then mold if you do not open them from here. Opening one clears the colonies.
+Some papers sit unread long enough to start a civilization.
 
-The program does not read the PDF text and does not upload any file. Windows usually does not store a real “last opened” time, so a paper counts as read only when it is opened from this dish. On the first scan, a file that has never been opened here uses its **modified date** as the moment it went into the dish, so PDFs downloaded earlier already carry growth.
+[中文说明](README.zh-CN.md) · [Download standalone HTML](https://github.com/jackyalan31-max/paper-dish/raw/refs/heads/main/Paper-Dish.html) · [Release history](https://github.com/jackyalan31-max/paper-dish/releases)
 
-The four stages follow the shape of Ebbinghaus’s forgetting curve. The original experiment measured time saved when relearning: about 34% remained after 1 day, 28% after 2 days, 25% after 6 days, and 21% after 31 days. The curve drops quickly and then flattens, so the picture stops changing after 6 days. The 20-minute, 1-hour, and 9-hour points all sit inside “the same day,” because this dish counts in days.
+![Pixel lab concept preview with four aging dishes](docs/screenshots/preview.webp)
 
-| Not opened from the dish | Look |
-|---|---|
-| The same day | Clear |
-| 1 full day, and not yet 2 | Dust |
-| 2 full days, and not yet 6 | Spots |
-| 6 full days or more | Mold |
+Open the downloaded **Paper-Dish.html** in desktop Chrome or Edge. No Python, account or server required. Switch to English with the header button. The four sample papers are fictional. Try **+90d**, then **Rescue one**.
 
-The record is written to `.paper-mold.json` in that folder. Deleting the file starts the count again from the modified date.
+- **Remember folder** adds a directory including subfolders. Repeat for other folders. Allow read access only. On startup each available folder is rescanned. Use **Folders & help** to restore access, rescan or forget a folder.
+- **Open folder once** or **Select PDFs** replaces only the current view. Use **Scan all** to return to saved folders. Browser support for persistent access varies, especially on file URLs. Use the same browser profile and file location.
+- Click a dish to open a trusted PDF in your browser. Requesting the PDF resets its timer, even if the viewer later fails. Mark it finished separately. Rescue prioritizes unfinished papers at least three days old in the current filter.
+- Spots appear at 3 days, mold at 14 and civilization at 90. Before the first open, age uses file modification time. These stages are playful illustrations.
 
-## Run
+## Privacy and limits
 
-```bash
-python app.py
-```
+The page sends no files or filenames to a server. It keeps handles and path lists in IndexedDB and reading state in localStorage. Forgetting a folder does not erase reading history or revoke browser permissions. Clear site data and permissions to reset both. Local and hosted copies do not sync. Browser storage may be lost. Use trusted PDF files only.
 
-The browser opens `http://127.0.0.1:8765`. Enter the folder that holds the PDFs and press Scan. A path that scans successfully is remembered in this browser; click it to open that folder again, and click the × beside it to forget it. Use 中文 / English at the top of the page to switch language. Close the terminal window to stop.
+New means a new relative path since the last successful scan of that folder. Renames and moves may appear new. Reading records use relative path, size and modification time. Changed files can reset history and identical keys can share history. No content deduplication. The old Python JSON is not imported.
 
----
+## Development
 
-# 论文培养皿
+Run `python3 build.py` to embed the local artwork, styles and scripts into both HTML entry points. Run `node tests/local.cjs` for simulation checks. For browser checks install Playwright, run `npx playwright install chromium` and `node tests/browser.cjs`. Set CHANNEL=msedge with Edge installed to check Edge. For static hosting serve docs/ over HTTPS. Open #demo to skip automatic scanning.
 
-本地培养皿。一个文件夹里的 PDF 若未从这里点开，琼脂上会落尘、长霉斑，然后发霉。点开后菌落清掉。
-
-程序不读取 PDF 正文，也不把文件上传到任何地方。Windows 通常不记录真实的「上次打开」，所以只有从这只培养皿点开才算读过。第一次扫描时，还没点开过的文件用**文件修改日期**当作放进皿里的起点，因此以前就下载的 PDF 会直接带菌。
-
-四档按艾宾浩斯遗忘曲线的形状来排。原实验测的是重学时省下的时间：1 天约剩 34%，2 天约 28%，6 天约 25%，31 天约 21%。曲线先陡后平，所以满 6 天之后样子不再升级。20 分钟、1 小时、9 小时这些测点都落在「当天」里，因为这里只记到天。
-
-| 未从培养皿打开 | 样子 |
-|---|---|
-| 当天 | 干净 |
-| 满 1 天、未满 2 天 | 落尘 |
-| 满 2 天、未满 6 天 | 霉斑 |
-| 满 6 天 | 发霉 |
-
-记录写在该文件夹里的 `.paper-mold.json`。删掉这个文件会按修改日期重新起算。
-
-## 运行
-
-```bash
-python app.py
-```
-
-浏览器会打开 `http://127.0.0.1:8765`。填入 PDF 所在文件夹的路径，按扫描。扫描成功的地址会记在这个浏览器里，下次点一下即可打开；点地址旁边的 × 会忘掉它。页面右上角可在中文和 English 之间切换。关闭运行窗口即停止。
+[Legacy Python app](legacy/README.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE). The pixel lab is AI-generated artwork made for this project.

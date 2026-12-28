@@ -1,0 +1,61 @@
+name: Test and publish Paper Dish
+on:
+  push:
+    branches: [main, release/v2.0.0]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 build.py && git diff --exit-code && node tests/local.cjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs
+  release:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preserve v1 and release v2 once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0 >/dev/null; then
+            gh api repos/$GITHUB_REPOSITORY/git/refs -f ref=refs/tags/v1.0.0 -f sha=27a444b526788c3eedf2eac3a38d4d078b30b284
+          fi
+          if ! gh release view v2.0.0 >/dev/null; then
+            gh release create v2.0.0 Paper-Dish.html --target "$GITHUB_SHA" --title "Paper Dish 2.0 · 论文培养皿" --notes-file CHANGELOG.md
+          fi
+  pages:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: publish
+        uses: actions/deploy-pages@v4
