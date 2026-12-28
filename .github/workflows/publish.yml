@@ -14,8 +14,7 @@ jobs:
           persist-credentials: false
       - run: python3 build.py && git diff --exit-code && node tests/local.cjs
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/browser.cjs
+      - run: CHANNEL=chrome node tests/browser.cjs
   release:
     needs: test
     if: github.ref == 'refs/heads/main'
